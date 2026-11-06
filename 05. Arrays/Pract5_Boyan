@@ -1,0 +1,84 @@
+#include <iostream>
+double averagePurvaZad(int arr[], int length) {
+	double average = 0;
+	for (int i = 0; i < length; i++) {
+		average += arr[i];
+	}
+	return average / length;
+}
+long long scalarProductVtoraZad(int a[], int b[], int n) {
+	long long scalar = 0;
+	for (int i = 0; i < n; i++) {
+		scalar = a[i] * b[i]+scalar;
+	}
+	return scalar;	
+
+}
+int findSmallestNumber(int arr[], int n) {
+	int smallest = arr[0];
+	for (int i = 1; i < n; i++) {
+		if (smallest > arr[i]) {
+			smallest = arr[i];
+		}
+	}
+	return smallest;
+}
+int nodTretaZad(int arr[], int n) {
+	int nod = findSmallestNumber(arr, n);
+	int counter = 0;
+	for (int i = 0; i < n; i++) {
+		if (arr[i] % nod == 0) {
+			counter++;
+		}
+		else {
+			counter = 0;
+			i = 0;
+			nod--;
+		}
+	}
+	return nod;
+}
+bool zigZagChetvurtaZad(int arr[],int n) {
+
+	for (int i = 0; i < n-1; i ++) {
+		if (i%2==0) {
+			if (arr[i] < arr[i + 1]) {
+				return false;
+			}
+			
+		}
+		else {
+			if (arr[i] > arr[i + 1]) {
+				return false;
+			}
+
+		}
+	}
+	return true;
+}
+int main()
+{
+	 int const n = 128;
+	 int size;
+	
+	//Purva
+	//do {
+	//	std::cout << "Enter array's size:";
+ //    std::cin >> size;
+	//} while (size>n&&size<1);
+	//int array[n] ;
+	//for (int i = 0; i < size; i++) {
+	//	std::cin >> array[i];
+ //  }
+
+	// Vtora
+	//int a[] = { 1,2,3 };
+	//int b[] = { 4,-5,6 };
+	//std::cout << scalarProductVtoraZad(a, b, 3);
+
+	 //Treta
+	 //int arr[] = { 2,6,14 };
+	 //std::cout << nodTretaZad(arr, 3);
+	 int arr[] = { 1,3,2,4,3,7 };
+	 std::cout << zigZagChetvurtaZad(arr, 6);
+}
