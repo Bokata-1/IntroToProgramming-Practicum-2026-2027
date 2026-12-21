@@ -38,6 +38,65 @@ int nodTretaZad(int arr[], int n) {
 	}
 	return nod;
 }
+bool zigZag(int arr[],int length) {
+	for (int i = 0;i < length-1;i++) {
+		if (i % 2 == 0) {
+			if (arr[i] >= arr[i + 1]) {
+				return false;
+			}
+		}
+		else if (i % 2 != 0) {
+			if (arr[i] <= arr[i + 1]) {
+				return false;
+			}
+		}
+
+	}
+	return true;
+ }
+unsigned counterOfInversions(int arr[],int n) {
+	unsigned counter = 0;
+	for (int i = 0;i < n - 1;i++) {
+		for (int j = i+1;j < n;j++) {
+			if (arr[i] > arr[j]) {
+				counter++;
+			}
+		}
+	}
+	return counter;
+}
+unsigned findlengthOfNumber(unsigned number) {
+	unsigned counter = 0;
+	while (number != 0) {
+		counter++;
+		number /= 10;
+	}
+	return counter;
+}
+unsigned pows(unsigned number, unsigned power) {
+	if (power == 1) {
+		return number;
+	}
+	while (power >1) {
+		number = number * number;
+		power--;
+	}
+	return number;
+}
+unsigned compressedNumber(unsigned arr[], int length) {
+	unsigned counter = 1;
+	unsigned number = 0;
+	for (int i = 0;i < length;i++) {
+		if (arr[i] == arr[i + 1]) {
+			counter++;
+		}
+		else if(arr[i]!=arr[i+1]) {
+			unsigned pow = findlengthOfNumber(counter);
+			number = number * 10 + arr[i];
+			number = number * (pows(10, pow)) + counter;
+			counter = 1;
+		}
+	}
 bool zigZagChetvurtaZad(int arr[],int n) {
 
 	for (int i = 0; i < n-1; i ++) {
@@ -81,4 +140,5 @@ int main()
 	 //std::cout << nodTretaZad(arr, 3);
 	 int arr[] = { 1,3,2,4,3,7 };
 	 std::cout << zigZagChetvurtaZad(arr, 6);
+	 
 }
