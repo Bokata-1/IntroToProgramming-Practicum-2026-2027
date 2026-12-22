@@ -1,0 +1,42 @@
+void transpoirane(int arr[][3], int n) {
+	for (int i = 0;i < n;i++) {
+		for (int j = 0;j < n;j++) {
+			std::cout << arr[j][i];
+		}
+		std::cout << "\n";
+	}
+}
+void multiply(int array1[][3], int array2[][2], int rows1, int cols1, int rows2, int cols2) {
+	int masiv[5][5] = {0};
+	for (int i = 0;i < 5;i++) {
+		for (int j = 0;j < 5;j++) {
+			masiv[i][j] = 0;
+		}
+	}
+	if (rows1 != cols2) {
+		std::cout << "Cannot multiply";
+		return;
+	}
+	for (int i = 0;i < rows1;i++) {
+		for (int j = 0;j < cols1;j++) {
+			for (int k = 0;k <cols1 ;k++) {
+            masiv[i][j]= masiv[i][j]+array1[i][k] * array2[k][j];
+			}
+		}
+	}
+	for (int i = 0;i < rows1;i++) {
+		for (int j = 0;j < rows1;j++) {
+			std::cout << masiv[i][j];
+			std::cout << " ";
+		}
+		std::cout << "\n";
+	}
+}
+	
+int main()
+{   
+	int arr[][3] = { { 1,2,3 },{ 4,5,6 } };
+	int arr2[][2] = { 7,8,9,10,11,12 };
+	multiply(arr, arr2, 2, 3, 3, 2);
+
+}
