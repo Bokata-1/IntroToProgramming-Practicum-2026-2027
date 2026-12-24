@@ -33,8 +33,47 @@ bool isPolindrom(char* string) {
 	}
 	return true;
 }
-
+int* findMinElement(int* arr,unsigned size) {
+	if (size == 1) {
+		return arr;
+	}
+	int* minPtr = arr;
+	int* end = size + arr;
+	int* ptr = arr + 1;
+	while (ptr < end) {
+		if (*minPtr >*ptr) {
+			minPtr = ptr;
+		}
+		ptr++;
+	}
+	return minPtr;
+		
+}
+int* findMaxElement(int* arr, unsigned size) {
+	if (size == 1) {
+		return arr;
+	}
+	int* end = arr + size;
+	int* maxPtr = arr;
+	int* ptr = arr + 1;
+	while (ptr < end) {
+		if (*maxPtr < *ptr) {
+			maxPtr = ptr;
+		}
+		ptr++;
+	}
+    return maxPtr;
+}
 int main() {
 	char str[] = "A man, a plan, a canal: Panama!";
 	std::cout << isPolindrom(str);
+	int arr[ ] = { 1,2,3,4,5,6 };
+int* min = findMinElement(arr, 6);
+int* max = findMaxElement(arr, 6);
+int temp = *min;
+*min = *max;
+*max = temp;
+for (int i = 0;i < 6;i++) {
+	std::cout << arr[i];
+}
 }
