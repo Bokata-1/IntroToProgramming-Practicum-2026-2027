@@ -1,0 +1,40 @@
+int findLastElement(char* str) {
+	char* ptr = str;
+	int counter = 0;
+	while (*ptr!='\0') {
+		ptr++;
+		counter++;
+	}
+	return counter-1;
+}
+bool isPolindrom(char* string) {
+	char* left = string;
+	char* right = string;
+	right += findLastElement(string);
+	while (left<right ) {
+		
+		while ((left<right)&&!((*left >= 'a' && *left <= 'z') || (*left >= 'A' && *left <= 'Z'))) {
+			left++;
+		
+		}
+		while ((left < right) && !((*right >= 'a' && *right <= 'z') || (*right >= 'A' && *right <= 'Z'))) {
+			right--;
+			
+		}
+		char a = *left;
+		char b = *right;
+		if (a >= 'A' && a <= 'Z') a += 'a' - 'A';
+		if (b >= 'A' && b <= 'Z') b += 'a' - 'A';
+		if (a != b) {
+			return false;
+		}
+		right--;
+		left++;
+	}
+	return true;
+}
+
+int main() {
+	char str[] = "A man, a plan, a canal: Panama!";
+	std::cout << isPolindrom(str);
+}
