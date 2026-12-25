@@ -1,0 +1,31 @@
+char* raplace(const char* niz, char target, char replacement) {
+	const char* ptr = niz;
+	int counter = 0;
+	while (*ptr!='\0') {
+		
+		counter++;
+		ptr++;
+	}
+	char* arr = new char [counter+1];
+	char* start = arr;
+	while (*niz!='\0') {
+		*arr = *niz;
+		if (*arr == target) {
+			*arr = replacement;
+		}
+		arr++;
+		niz++;
+	}
+	*arr = '\0';
+	return start;
+}
+
+int main() {
+	const char* array = "asjdnfmako";
+	char* newarr = raplace(array, 'a', 'H');
+	while (*newarr!='\0') {
+		std::cout << *newarr;
+		newarr++;
+	}
+	
+}
